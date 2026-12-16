@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>HAMID SALAH - COUR ADMIN</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0a0a0a;color:#fff;max-width:430px;margin:auto;padding-bottom:120px}
+.top{padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.photo{width:52px;height:52px;border-radius:50%;background:gold;display:flex;align-items:center;justify-content:center;font-size:26px;border:3px solid #ff6b00}
+.page{display:none;padding:0 16px}.page.active{display:block}
+.cardBlanc{background:#fff;color:#222;border-radius:20px;padding:15px;margin:10px 0}
+.btnApp{background:#ff6b00;color:#fff;border:none;padding:14px;border-radius:16px;width:100%;font-weight:bold;font-size:15px;margin:5px 0}
+.btn{padding:11px 13px;border:0;border-radius:20px;font-weight:900;margin:4px}
+.carte{min-width:165px;height:215px;border-radius:22px;padding:13px;flex-shrink:0}
+.scroll{display:flex;gap:12px;overflow-x:auto;padding:0 16px}
+.c1{background:linear-gradient(180deg,#ffd166,#ff8c00)}.c2{background:linear-gradient(180deg,#74b9ff,#0984e3)}.c3{background:linear-gradient(180deg,#55efc4,#00b894)}.c4{background:linear-gradient(180deg,#ff7675,#d63031)}
+.q{background:#1c1c1c;border:2px solid #333;border-radius:14px;padding:12px;margin:8px 0}
+.ok{background:#00e676}.bad{background:#ff5252;color:#fff}.etape{display:none}.etape.show{display:block}
+.edit-on [data-edit]{outline:3px dashed #ff6b00;outline-offset:2px;background:#fff7e6 !important;color:#111 !important;cursor:text;min-height:20px}
+#barEdit{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#111;padding:10px;display:flex;gap:8px;z-index:999}
+</style>
+</head>
+<body id="bodyMain">
+<div class="top"><div><h1 data-edit="titrePrincipal">HAMID SALAH 👑</h1><span data-edit="sousTitre">Terminale A4 - FINAL</span></div><div class="photo">👑</div></div>
+<div style="background:linear-gradient(90deg,#ff6b00,#ff9a00);margin:10px 16px;padding:12px;border-radius:16px" data-edit="objectif">🔥 <b>Objectif : Réussir le BAC A4 !</b></div>
+<div id="page-accueil" class="page active">
+<h2 data-edit="titreMatieres">Mes Matières</h2>
+<div class="scroll">
+<div class="carte c1" onclick="ouvrirPage('philo')"><div style="font-size:48px">🧠</div><b data-edit="matPhilo">Philosophie</b><p data-edit="matPhiloSub">6 chapitres</p><div style="background:rgba(0,0,0,.6);padding:9px;border-radius:12px;font-weight:bold">Lire ›</div></div>
+<div class="carte c2" onclick="ouvrirPage('fr')"><div style="font-size:48px">📖</div><b data-edit="matFr">Français</b><p data-edit="matFrSub">Mulubé + Négritude</p><div style="background:rgba(0,0,0,.6);padding:9px;border-radius:12px;font-weight:bold">Lire ›</div></div>
+<div class="carte c3" onclick="ouvrirPage('hist')"><div style="font-size:48px">🏛️</div><b data-edit="matHist">Histoire</b><p data-edit="matHistSub">2GM</p><div style="background:rgba(0,0,0,.6);padding:9px;border-radius:12px;font-weight:bold">Lire ›</div></div>
+<div class="carte c4" onclick="ouvrirPage('geo')"><div style="font-size:48px">🌍</div><b data-edit="matGeo">Géo</b><p data-edit="matGeoSub">Tchad • CEMAC</p><div style="background:rgba(0,0,0,.6);padding:9px;border-radius:12px;font-weight:bold">Lire ›</div></div>
+</div>
+<div style="background:#1a1a1a;border-radius:18px;padding:15px;margin:10px 16px"><p id="prog">Tu as fini 0 cours.</p><p id="mespoints">⭐ Tes points : 0</p></div>
+<div style="padding:0 16px"><button class="btnApp" onclick="ouvrirPage('quiz')">🎯 QUIZ</button><button class="btnApp" style="background:#7c4dff" onclick="ouvrirPage('notes')">📝 NOTES</button><button class="btnApp" style="background:#00A884" onclick="ouvrirPage('chat')">💬 CHAT HAMID</button></div>
+</div>
+<div id="page-philo" class="page"><h2>🧠 PHILOSOPHIE</h2>
+<div class="cardBlanc"><button class="btn" style="background:#7c4dff;color:#fff" onclick="showE('p1')">Conscience</button><button class="btn" onclick="showE('p2')">Autrui</button><button class="btn" onclick="showE('p3')">Liberté</button><button class="btn" onclick="showE('p4')">Dieu</button><button class="btn" onclick="showE('p5')">État</button><button class="btn" onclick="showE('p6')">Travail</button></div>
+<div id="p1" class="etape show cardBlanc"><h3 data-edit="philo1Titre">Conscience</h3><p data-edit="philo1Texte">Descartes : Je pense, donc je suis.</p><button class="btnApp" onclick="fini('Philo Conscience')">✅ +10</button></div>
+<div id="p2" class="etape cardBlanc"><h3 data-edit="philo2Titre">Autrui</h3><p data-edit="philo2Texte">Sartre : L'enfer, c'est les autres.</p><button class="btnApp" onclick="fini('Philo Autrui')">✅ +10</button></div>
+<div id="p3" class="etape cardBlanc"><h3 data-edit="philo3Titre">Liberté</h3><p data-edit="philo3Texte">Comme Mulubé qui choisit de se battre.</p><button class="btnApp" onclick="fini('Philo Liberté')">✅ +10</button></div>
+<div id="p4" class="etape cardBlanc"><h3 data-edit="philo4Titre">Dieu</h3><p data-edit="philo4Texte">Marx : La religion est l'opium du peuple.</p><button class="btnApp" onclick="fini('Philo Dieu')">✅ +10</button></div>
+<div id="p5" class="etape cardBlanc"><h3 data-edit="philo5Titre">État</h3><p data-edit="philo5Texte">Justice : Donner à chacun ce qui lui revient.</p><button class="btnApp" onclick="fini('Philo État')">✅ +10</button></div>
+<div id="p6" class="etape cardBlanc"><h3 data-edit="philo6Titre">Travail</h3><p data-edit="philo6Texte">Le travail rend libre.</p><button class="btnApp" onclick="fini('Philo Travail')">✅ +10</button></div>
+<button class="btnApp" style="background:#000" onclick="ouvrirPage('accueil')">⬅ Retour</button></div>
+<div id="page-fr" class="page"><h2>📖 FRANÇAIS</h2>
+<div class="cardBlanc"><button class="btn" style="background:#7c4dff;color:#fff" onclick="showE('f1a')">Négritude</button><button class="btn" onclick="showE('f1b')">Césaire</button><button class="btn" onclick="showE('f1c')">Senghor</button><button class="btn" style="background:#e91e63;color:#fff" onclick="showE('f4')">⭐ MULUBÉ</button></div>
+<div id="f1a" class="etape show cardBlanc"><h3 data-edit="fr1Titre">Négritude</h3><p data-edit="fr1Texte">Fierté d'être Noir.</p><button class="btnApp" onclick="fini('Français Négritude')">✅ +10</button></div>
+<div id="f1b" class="etape cardBlanc"><h3 data-edit="fr2Titre">Césaire</h3><p data-edit="fr2Texte">Cahier d'un retour au pays natal</p><button class="btnApp" onclick="fini('Français Césaire')">✅ +10</button></div>
+<div id="f1c" class="etape cardBlanc"><h3 data-edit="fr3Titre">Senghor</h3><p data-edit="fr3Texte">L'émotion est nègre...</p><button class="btnApp" onclick="fini('Français Senghor')">✅ +10</button></div>
+<div id="f4" class="etape cardBlanc"><h3 data-edit="mulubeTitre">⭐ MULUBÉ - SOWETO</h3><p data-edit="mulubeTexte"><b>MAOUNDOÉ NAINDOUBA 🇹🇩</b><br>Mulubé, président des Étudiants de Soweto, refuse l'apartheid. La liberté ne s'obtient pas sans sacrifice.</p><button class="btnApp" style="background:#e91e63" onclick="fini('Français Mulubé Soweto')">✅ MULUBÉ +20</button></div>
+<button class="btnApp" style="background:#000" onclick="ouvrirPage('accueil')">⬅ Retour</button></div>
+<div id="page-hist" class="page"><h2>🌍 HISTOIRE</h2>
+<div class="cardBlanc"><h3 data-edit="hist1Titre">2GM</h3><p data-edit="hist1Texte">1939-1945. ONU 1945 New York.</p><button class="btnApp" onclick="fini('Histoire 2GM')">✅ +10</button></div>
+<div class="cardBlanc"><h3 data-edit="hist2Titre">Décolonisation</h3><p data-edit="hist2Texte">11 Août 1960 Tchad indépendant.</p><button class="btnApp" onclick="fini('Histoire Décolonisation')">✅ +10</button></div>
+<button class="btnApp" style="background:#000" onclick="ouvrirPage('accueil')">⬅ Retour</button></div>
+<div id="page-geo" class="page"><h2>🌍 GÉO</h2>
+<div class="cardBlanc"><h3 data-edit="geo1Titre">Tchad</h3><p data-edit="geo1Texte">1.284.000 km², Pétrole Doba 2003, CEMAC 6 pays.</p><button class="btnApp" onclick="fini('Géo Tchad')">✅ +10</button></div>
+<button class="btnApp" style="background:#000" onclick="ouvrirPage('accueil')">⬅ Retour</button></div>
+<div id="page-quiz" class="page"><h2>🎯 QUIZ</h2>
+<div class="cardBlanc"><p id="score">Score : 0 / 8</p></div>
+<div class="q"><b data-edit="q1">1. Je pense donc je suis ?</b><br><button class="btn" onclick="rep(this,1)">Descartes ✅</button><button class="btn" onclick="rep(this,0)">Sartre</button></div>
+<div class="q"><b data-edit="q2">2. Tchad indépendant ?</b><br><button class="btn" onclick="rep(this,0)">1945</button><button class="btn" onclick="rep(this,1)">1960 ✅</button></div>
+<div class="q"><b data-edit="q3">3. Fort comme un lion ?</b><br><button class="btn" onclick="rep(this,1)">Comparaison ✅</button><button class="btn" onclick="rep(this,0)">Métaphore</button></div>
+<div class="q"><b data-edit="q4">4. Capitale Tchad ?</b><br><button class="btn" onclick="rep(this,0)">Moundou</button><button class="btn" onclick="rep(this,1)">N'Djamena ✅</button></div>
+<div class="q"><b data-edit="q5">5. L'Enfant noir ?</b><br><button class="btn" onclick="rep(this,1)">Camara Laye ✅</button><button class="btn" onclick="rep(this,0)">Senghor</button></div>
+<div class="q"><b data-edit="q6">6. ONU siège ?</b><br><button class="btn" onclick="rep(this,0)">Paris</button><button class="btn" onclick="rep(this,1)">New York ✅</button></div>
+<div class="q"><b data-edit="q7">7. Mulubé ?</b><br><button class="btn" onclick="rep(this,1)">Président Étudiants Soweto ✅</button><button class="btn" onclick="rep(this,0)">Président Tchad</button></div>
+<div class="q"><b data-edit="q8">8. Auteur Soweto ?</b><br><button class="btn" onclick="rep(this,0)">Césaire</button><button class="btn" onclick="rep(this,1)">Maoundoé Naindouba ✅</button></div>
+<button class="btnApp" style="background:#000" onclick="ouvrirPage('accueil')">⬅ Retour</button></div>
+<div id="page-notes" class="page"><h2>📝 NOTES</h2>
+<div class="cardBlanc"><textarea id="notePhilo" rows="3" placeholder="Philo..."></textarea><button class="btnApp" onclick="sauveNotes()">💾 SAUVEGARDER</button></div>
+<div class="cardBlanc"><textarea id="noteFr" rows="3" placeholder="Mulubé..."></textarea><button class="btnApp" style="background:#2aa5ff" onclick="sauveNotes()">💾 SAUVEGARDER</button></div>
+<p id="msgNotes" style="color:#00e676;font-weight:900;text-align:center"></p>
+<button class="btnApp" style="background:#000" onclick="ouvrirPage('accueil')">⬅ Retour</button></div>
+<div id="page-chat" class="page"><h2>💬 HAMID CHAT</h2>
+<div class="cardBlanc"><input id="pseudo" placeholder="Ton pseudo : Hamid, Salah..." style="width:100%;padding:12px;border-radius:12px;border:2px solid #ddd"><button class="btnApp" style="background:#00A884" onclick="entrer()">ENTRER DANS LE CHAT ➡️</button></div>
+<div id="zoneChat" style="display:none"><div id="messages" style="background:#ECE5DD;color:#111;border-radius:15px;padding:10px;min-height:200px"></div><div style="display:flex;gap:6px;margin-top:8px"><input id="inputMsg" placeholder="Message..." style="flex:1;padding:12px;border-radius:20px;border:2px solid #ddd;margin:0"><button onclick="envoyer()" style="background:#00A884;color:#fff;border:none;width:50px;border-radius:50%;font-size:20px">➤</button></div></div>
+<button class="btnApp" style="background:#000" onclick="ouvrirPage('accueil')">⬅ Retour</button></div>
+<div id="barEdit">
+<button id="btnEdit" onclick="toggleEdit()" style="flex:1;background:#ff6b00;color:#fff;border:none;padding:14px;border-radius:14px;font-weight:900">🔒 ADMIN - MODIFIER</button>
+<button id="btnSave" onclick="sauverTout()" style="flex:1;background:#00A884;color:#fff;border:none;padding:14px;border-radius:14px;font-weight:900;display:none">✅ ENREGISTRER POUR SALAH</button>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, query, orderBy, serverTimestamp, onSnapshot as onSnap2 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig = { apiKey: "AIzaSyDbJszkCYNWefkyRbckjgyDuB24K_XnKuE", authDomain: "hamid-chat-a27cb.firebaseapp.com", projectId: "hamid-chat-a27cb", storageBucket: "hamid-chat-a27cb.firebasestorage.app", messagingSenderId: "226727880147", appId: "1:226727880147:web:d98f3359817afe65543b26", measurementId: "G-P2LNLKVBSE" };
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const CODE_ADMIN = "HAMID123";
+let editMode=false;
+window.toggleEdit=()=>{
+  if(!editMode){
+    const code = prompt("🔒 CODE ADMIN :\nEntre ton code secret Admin :");
+    if(code !== CODE_ADMIN){ alert("❌ CODE FAUX !\nTu n'es pas Admin !\nSeul Hamid peut modifier !"); return; }
+    alert("✅ BIENVENUE ADMIN HAMID 👑\nTu peux maintenant modifier tout !");
+  }
+  editMode=!editMode;
+  document.getElementById('bodyMain').classList.toggle('edit-on',editMode);
+  document.getElementById('btnEdit').innerText = editMode ? "🔓 MODE ADMIN ON - Clique sur un texte !" : "🔒 ADMIN - MODIFIER";
+  document.getElementById('btnEdit').style.background = editMode ? "#e91e63" : "#ff6b00";
+  document.getElementById('btnSave').style.display = editMode ? "block" : "none";
+  document.querySelectorAll('[data-edit]').forEach(el=>{ el.contentEditable = editMode; });
+};
+window.sauverTout=async()=>{
+  const code = prompt("🔒 Confirme ton CODE ADMIN pour enregistrer :");
+  if(code !== CODE_ADMIN){ alert("❌ CODE FAUX ! Pas enregistré !"); return; }
+  const data={};
+  document.querySelectorAll('[data-edit]').forEach(el=>{ data[el.getAttribute('data-edit')] = el.innerHTML; });
+  await setDoc(doc(db,"cours","contenu"), data);
+  alert("✅ ENREGISTRÉ ! Salah va voir ta modification !");
+  toggleEdit();
+};
+onSnapshot(doc(db,"cours","contenu"), (snap)=>{
+  if(!snap.exists()) return;
+  const d=snap.data();
+  document.querySelectorAll('[data-edit]').forEach(el=>{ const k=el.getAttribute('data-edit'); if(d[k] && !editMode) el.innerHTML=d[k]; });
+});
+window.ouvrirPage=(p)=>{ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active')); const e=document.getElementById('page-'+p); if(e) e.classList.add('active'); window.scrollTo(0,0); };
+window.showE=(id)=>{ document.querySelectorAll('.etape').forEach(e=>e.classList.remove('show')); const el=document.getElementById(id); if(el) el.classList.add('show'); };
+let score=0,fait=0,points=parseInt(localStorage.getItem('pointsHamid')||'0');
+function majPoints(){ document.getElementById('mespoints').innerText='⭐ Tes points : '+points+' ('+fait+' cours)'; }
+window.fini=(t)=>{ fait++; let pts=t.includes('Mulubé')?20:10; points+=pts; localStorage.setItem('pointsHamid',points); document.getElementById('prog').innerText='Bravo ! '+t; majPoints(); alert('Bravo ! '+t+' +'+pts+' points !'); };
+window.rep=(b,bien)=>{ if(bien){ b.classList.add('ok'); score++; points+=5; localStorage.setItem('pointsHamid',points); majPoints(); } else b.classList.add('bad'); document.getElementById('score').innerText='Score : '+score+' / 8'; };
+window.sauveNotes=()=>{ localStorage.setItem('notePhilo',document.getElementById('notePhilo').value); localStorage.setItem('noteFr',document.getElementById('noteFr').value); document.getElementById('msgNotes').innerText='✅ Sauvegardé !'; };
+let monPseudo="";
+window.entrer=()=>{ const p=document.getElementById('pseudo').value.trim(); if(!p){ alert("Écris ton pseudo !"); return; } monPseudo=p; localStorage.setItem('hamid_pseudo',p); document.getElementById('zoneChat').style.display='block'; ecouter(); };
+function ecouter(){ const q=query(collection(db,"messages"), orderBy("time","asc")); onSnap2(q,(snap)=>{ const div=document.getElementById('messages'); div.innerHTML=""; snap.forEach(doc=>{ const m=doc.data(); const moi=m.pseudo===monPseudo; div.innerHTML+=`<div style="display:flex;${moi?'justify-content:flex-end':'justify-content:flex-start'};margin:6px 0"><div style="background:${moi?'#DCF8C6':'#fff'};padding:8px 12px;border-radius:12px;max-width:85%"><b style="font-size:11px">${moi?'Moi':m.pseudo}</b><p style="margin:0">${m.texte}</p></div></div>`; }); }); }
+window.envoyer=async()=>{ const inp=document.getElementById('inputMsg'); const txt=inp.value.trim(); if(!txt) return; await addDoc(collection(db,"messages"),{pseudo:monPseudo,texte:txt,time:serverTimestamp()}); inp.value=""; };
+document.getElementById('inputMsg')?.addEventListener('keypress',e=>{ if(e.key==='Enter') envoyer(); });
+window.onload=()=>{ document.getElementById('notePhilo').value=localStorage.getItem('notePhilo')||''; document.getElementById('noteFr').value=localStorage.getItem('noteFr')||''; majPoints(); const s=localStorage.getItem('hamid_pseudo'); if(s) document.getElementById('pseudo').value=s; };
+</script>
+</body>
+</html>
